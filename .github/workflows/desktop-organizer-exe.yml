@@ -1,0 +1,26 @@
+name: 바탕화면 정리 exe 빌드
+
+on:
+  push:
+    branches: [claude/clever-gates-cmd9q4]
+    paths:
+      - tools/desktop-organizer/**
+      - .github/workflows/desktop-organizer-exe.yml
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - name: exe 만들기
+        working-directory: tools/desktop-organizer
+        run: pyinstaller --onefile --windowed --name "바탕화면정리" desktop_organizer.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-organizer-exe
+          path: tools/desktop-organizer/dist/*.exe
