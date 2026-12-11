@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:BHS;src:url(bhs.ttf)}
+@font-face{font-family:P;src:url(Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(Pretendard-ExtraBold.otf);font-weight:800}
+:root{--g:#1E6B48;--dk:#163F2A;--cr:#F4EBDE;--card:#FAF6EE;--mint:#E3F1E7}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--cr);font-family:P,'Noto Color Emoji';color:var(--dk);position:relative}
+body:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 2px,transparent 2px 6px);z-index:0}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1}
+.a{will-change:transform,opacity}
+.logo{display:flex;align-items:center;gap:30px;margin-bottom:60px}
+.face{width:108px;height:108px;border-radius:26px;background:var(--g);position:relative}
+.face:before,.face:after{content:"";position:absolute;top:36px;width:14px;height:14px;border-radius:50%;background:#fff}
+.face:before{left:30px}.face:after{right:30px}
+.face i{position:absolute;left:28px;top:56px;width:52px;height:26px;border:8px solid #fff;border-top:none;border-radius:0 0 30px 30px}
+.big .face{width:150px;height:150px;border-radius:36px}.big .face:before,.big .face:after{top:50px;width:19px;height:19px}.big .face:before{left:42px}.big .face:after{right:42px}
+.big .face i{left:39px;top:78px;width:72px;height:36px;border-width:11px}
+.lt small{display:block;font:800 30px P;color:var(--g);margin-bottom:-4px}
+.lt b{font:88px BHS;color:var(--dk)}
+h1{font:104px/1.22 BHS;text-align:center;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--g)}
+h2{font:84px/1.2 BHS;text-align:center;margin-bottom:70px}
+h2 em{font-style:normal;color:var(--g)}
+.sub{font:700 44px P;color:#5b5b55;margin:48px 0 70px}
+.card{width:920px;border:4px solid var(--dk);border-radius:34px;background:var(--card);padding:30px 40px;display:flex;align-items:center;gap:36px;margin-bottom:26px;position:relative}
+.card.hl{background:var(--mint);border-color:var(--g)}
+.chk{width:62px;height:62px;border-radius:16px;border:5px solid var(--g);display:flex;align-items:center;justify-content:center;font:900 42px P;color:#fff;flex:none}
+.chk.on{background:var(--g)}
+.ct{font:800 48px P}
+.num{width:110px;height:110px;border-radius:22px;background:var(--g);color:#fff;font:46px BHS;display:flex;align-items:center;justify-content:center;flex:none}
+.card .t{font:60px BHS}.card .d{font:700 38px P;color:#6a6a62;margin-top:10px}
+.badge{position:absolute;left:34px;top:-30px;background:#2E9E62;border:4px solid var(--dk);color:var(--dk);border-radius:40px;padding:4px 26px;font:800 34px P}
+.note{font:700 30px P;color:#6a6a62;margin-top:20px}
+.chips{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;width:960px}
+.chip{border:4px solid var(--dk);border-radius:60px;padding:16px 38px;font:800 44px P;background:var(--card)}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.btn{background:var(--g);color:#fff;font:56px BHS;padding:34px 70px;border-radius:26px;box-shadow:0 10px 0 var(--dk);margin:50px 0 40px}
+.url{font:92px BHS;color:var(--dk);letter-spacing:1px}
+.foot{position:absolute;bottom:300px;font:600 26px P;color:#7a7a72}
+#bar{position:absolute;left:0;bottom:0;height:14px;background:var(--g);z-index:5}
+</style></head><body>
+<div class="scene" id="s1">
+  <div class="logo a" data-in=".05"><div class="face"><i></i></div><div class="lt"><small>모두가 만족하는 딜</small><b>모만딜</b></div></div>
+  <h1 class="a" data-in=".2">타석매트 교체,<br><em>이 신호면 지금!</em></h1>
+  <div class="sub a" data-in=".45">골프연습장 사장님 ⛳</div>
+  <div class="card a" data-in=".8"><div class="chk on a" data-in="1.5" data-pop>✓</div><div class="ct">잔디가 누워 바닥이 보인다</div></div>
+  <div class="card a" data-in="1.0"><div class="chk on a" data-in="1.9" data-pop>✓</div><div class="ct">고무티 구멍이 헐거워졌다</div></div>
+  <div class="card hl a" data-in="1.2"><div class="badge a" data-in="2.9" data-pop>🚩 교체 시기</div><div class="chk on a" data-in="2.3" data-pop>✓</div><div class="ct">"손목 아파요" 손님이 늘었다</div></div>
+  <div class="note a" data-in="1.4">* 2개 이상 해당되면 견적부터 받아보세요</div>
+</div>
+<div class="scene" id="s2">
+  <h2 class="a" data-in="4.3">매트 견적 받을 땐<br>이 3가지 맞춰 보세요</h2>
+  <div class="card a" data-in="4.6"><div class="num">01</div><div><div class="t">시공비 포함 여부</div><div class="d">자재값만인지 설치까지인지</div></div></div>
+  <div class="card a" data-in="5.0"><div class="num">02</div><div><div class="t">시공 일정 📅</div><div class="d">영업 쉬는 날 맞춰 되는지</div></div></div>
+  <div class="card hl a" data-in="5.4"><div class="num">03</div><div><div class="t">실제 시공사진 📸</div><div class="d">다른 연습장 설치 사례 확인</div></div></div>
+</div>
+<div class="scene" id="s3">
+  <h2 class="a" data-in="7.6" style="margin-bottom:60px">연습장 비품 <em>전부</em> 견적</h2>
+  <div class="chips">
+    <div class="chip on a" data-in="7.85" data-pop>타석매트</div><div class="chip a" data-in="7.95" data-pop>인조잔디</div><div class="chip a" data-in="8.05" data-pop>고무티</div>
+    <div class="chip a" data-in="8.15" data-pop>신품 레인지볼</div><div class="chip a" data-in="8.25" data-pop>중고 레인지볼</div><div class="chip a" data-in="8.35" data-pop>망</div>
+  </div>
+</div>
+<div class="scene" id="s4">
+  <div class="logo big a" data-in="9.6" data-pop style="margin-bottom:40px"><div class="face"><i></i></div></div>
+  <h1 class="a" data-in="9.8" style="font-size:96px">매트 견적도<br><em>모만딜</em>에서</h1>
+  <div class="btn a" data-in="10.2" data-pop>무료로 견적 받기 →</div>
+  <div class="url a" data-in="10.5">momandeal.com</div>
+  <div class="foot a" data-in="10.5">모만딜은 통신판매중개자이며 거래 당사자가 아닙니다.</div>
+</div>
+<div id="bar"></div>
+<script>
+const TOTAL=13, scenes=[["s1",0,4.1],["s2",4.1,7.4],["s3",7.4,9.4],["s4",9.4,TOTAL]];
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+window.setT=t=>{
+  for(const [id,s,e] of scenes){const el=document.getElementById(id);
+    const fo=cl((e-t)/0.25), vis=t>=s-0.01&&t<e; el.style.opacity=vis?(id==="s4"?1:fo):0;}
+  document.querySelectorAll(".a").forEach(el=>{const t0=+el.dataset.in, p=cl((t-t0)/0.4);
+    if(el.hasAttribute("data-pop")){el.style.opacity=cl(p*3);el.style.transform=`scale(${p?back(p):0})`;}
+    else{el.style.opacity=eo(p);el.style.transform=`translateY(${(1-eo(p))*50}px)`;}});
+  document.getElementById("bar").style.width=(t/TOTAL*100)+"%";
+};
+setT(0);
+</script></body></html>
