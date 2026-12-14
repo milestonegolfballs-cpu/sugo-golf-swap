@@ -99,6 +99,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    /* 한국어는 어절 단위로 줄바꿈 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
     font-feature-settings: "ss06", "tnum";
   }
   body {
@@ -113,6 +116,48 @@
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* 메인 히어로: 연습장 매트 위로 공이 한 번 떨어지는 장면.
+ * 페이지에서 유일하게 스스로 움직이는 요소입니다. */
+@keyframes ball-drop {
+  0% {
+    transform: translateY(-48px);
+    opacity: 0;
+  }
+  55% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  72% {
+    transform: translateY(-10px);
+  }
+  86% {
+    transform: translateY(0);
+  }
+  93% {
+    transform: translateY(-3px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@utility ball-drop {
+  animation: ball-drop 900ms cubic-bezier(0.3, 0, 0.6, 1) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility range-mat {
+  background-color: #17401b;
+  /* 인조잔디 매트의 결 */
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.035) 0 2px,
+    transparent 2px 7px
+  );
 }
 
 @utility safe-bottom {

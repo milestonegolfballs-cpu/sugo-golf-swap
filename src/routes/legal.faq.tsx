@@ -16,6 +16,23 @@ export const Route = createFileRoute("/legal/faq")({
       { property: "og:title", content: "FAQ — SUGO" },
       { property: "og:description", content: "SUGO 이용 중 자주 묻는 질문을 모아두었습니다." },
     ],
+    // 화면에 보이는 질문·답변을 그대로 구조화 데이터로도 제공합니다.
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: CATEGORIES.flatMap((c) =>
+            c.items.map((it) => ({
+              "@type": "Question",
+              name: it.q,
+              acceptedAnswer: { "@type": "Answer", text: it.a },
+            })),
+          ),
+        }),
+      },
+    ],
   }),
   component: FaqPage,
 });
@@ -49,7 +66,7 @@ const CATEGORIES: {
     items: [
       {
         q: "상품은 어떻게 등록하나요?",
-        a: "하단 네비게이션의 '판매' 버튼을 눌러 사진, 제목, 브랜드, 가격을 입력하면 등록이 완료됩니다.",
+        a: "하단 가운데의 '등록하기' 버튼을 눌러 사진, 제목, 브랜드, 가격을 입력하면 등록이 완료됩니다.",
       },
       {
         q: "골프공 외 다른 상품도 팔 수 있나요?",

@@ -9,14 +9,31 @@ import {
 } from "@/components/listings/ListingCard";
 import { CATEGORY_LABEL, type CategorySlug } from "@/lib/categories";
 
+const CATEGORY_SEO_DESCRIPTION: Record<CategorySlug, string> = {
+  new_practice:
+    "박스 그대로의 신품 연습공을 개당 가격과 수량으로 비교하고 지역별로 직거래하세요.",
+  used_practice:
+    "연습장에서 쓰던 중고 연습공을 수량과 개당 가격으로 비교해 사고팔 수 있어요.",
+  lost_ball:
+    "라운드에서 회수한 로스트볼을 브랜드별로 찾아보세요. 타이틀리스트, 스릭슨 같은 브랜드 공을 중고 가격으로.",
+};
+
 export const Route = createFileRoute("/category/$slug")({
-  head: ({ params }) => ({
-    meta: [
-      {
-        title: `${CATEGORY_LABEL[params.slug as CategorySlug] ?? "카테고리"} — SUGO`,
-      },
-    ],
-  }),
+  head: ({ params }) => {
+    const label = CATEGORY_LABEL[params.slug as CategorySlug] ?? "카테고리";
+    const title = `${label} 사고팔기 — SUGO`;
+    const description =
+      CATEGORY_SEO_DESCRIPTION[params.slug as CategorySlug] ??
+      "SUGO에서 골프공을 사고팔아 보세요.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+      ],
+    };
+  },
   component: CategoryPage,
 });
 

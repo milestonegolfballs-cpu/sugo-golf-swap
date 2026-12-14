@@ -50,7 +50,7 @@ export function ListingCardVertical({ listing }: { listing: ListingPreview }) {
     <Link
       to="/listings/$id"
       params={{ id: listing.id }}
-      className="block min-w-[170px] flex-shrink-0"
+      className="block w-[160px] flex-shrink-0"
     >
       <div className="relative mb-2 aspect-square overflow-hidden rounded-2xl bg-surface shadow-soft">
         <Thumbnail src={listing.photos?.[0]} alt={listing.title} />
@@ -64,9 +64,14 @@ export function ListingCardVertical({ listing }: { listing: ListingPreview }) {
       <p className="line-clamp-1 text-sm font-medium text-foreground">
         {listing.title}
       </p>
-      <p className="mt-0.5 text-base font-bold text-foreground">
+      <p className="mt-0.5 text-base font-bold tabular-nums text-foreground">
         {formatKRW(listing.price)}
       </p>
+      {listing.price_per_ball != null && (
+        <p className="text-[12px] font-semibold tabular-nums text-primary">
+          개당 {formatKRW(listing.price_per_ball)}
+        </p>
+      )}
       <p className="mt-0.5 line-clamp-1 text-[11px] text-muted-foreground">
         {listing.quantity ? `${listing.quantity}개` : "수량 미지정"}
         {listing.region ? ` · ${listing.region}` : ""}
@@ -118,7 +123,7 @@ export function WantedChip({ listing }: { listing: ListingPreview }) {
     <Link
       to="/listings/$id"
       params={{ id: listing.id }}
-      className="block min-w-[240px] flex-shrink-0 rounded-2xl border border-border bg-white p-4 shadow-soft"
+      className="block w-[240px] flex-shrink-0 rounded-2xl border border-border bg-white p-4 shadow-soft"
     >
       <span className="inline-flex items-center rounded-full bg-foreground px-2 py-0.5 text-[10px] font-bold text-white">
         구해요

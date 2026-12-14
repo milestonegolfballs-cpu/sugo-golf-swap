@@ -92,6 +92,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "골프공을 사고, 팔고, 다시 연결하세요.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "SUGO" },
+      { property: "og:locale", content: "ko_KR" },
       { name: "twitter:card", content: "summary" },
     ],
     links: [

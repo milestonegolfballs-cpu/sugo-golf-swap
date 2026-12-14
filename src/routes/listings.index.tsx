@@ -15,7 +15,15 @@ const COLS =
 type Search = { category?: CategorySlug };
 
 export const Route = createFileRoute("/listings/")({
-  head: () => ({ meta: [{ title: "상품 둘러보기 — SUGO" }] }),
+  head: () => ({
+    meta: [
+      { title: "골프공 매물 둘러보기 — SUGO" },
+      {
+        name: "description",
+        content: "신품 연습공, 중고 연습공, 로스트볼 매물을 한곳에서 둘러보세요.",
+      },
+    ],
+  }),
   validateSearch: (s: Record<string, unknown>): Search => ({
     category:
       s.category === "new_practice" ||

@@ -35,14 +35,23 @@ type SortKey = "newest" | "price_asc" | "price_desc";
 const SEARCH_REGIONS = ["전체 지역", ...REGIONS];
 
 export const Route = createFileRoute("/search")({
-  head: () => ({ meta: [{ title: "검색 — SUGO" }] }),
+  validateSearch: (search: Record<string, unknown>): { q?: string } =>
+    typeof search.q === "string" && search.q.trim() ? { q: search.q.trim() } : {},
+  head: () => ({
+    meta: [
+      { title: "골프공 검색 — SUGO" },
+      // 검색 결과 페이지는 내용이 매번 달라 색인하지 않습니다.
+      { name: "robots", content: "noindex, follow" },
+    ],
+  }),
   component: SearchPage,
 });
 
 function SearchPage() {
   const navigate = useNavigate();
-  const [q, setQ] = useState("");
-  const [debouncedQ, setDebouncedQ] = useState("");
+  const { q: initialQ = "" } = Route.useSearch();
+  const [q, setQ] = useState(initialQ);
+  const [debouncedQ, setDebouncedQ] = useState(initialQ);
   const [cat, setCat] = useState<CategorySlug | "all">("all");
   const [kind, setKind] = useState<ListingKind>("all");
   const [region, setRegion] = useState<string>("전체 지역");

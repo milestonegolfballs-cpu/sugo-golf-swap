@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { CATEGORY_LABEL, type CategorySlug } from "@/lib/categories";
 import { formatKRW, timeAgo } from "@/lib/format";
 import { useAuth } from "@/hooks/use-auth";
+import { fetchListingSeo, listingJsonLd } from "@/lib/seo";
 import { FavoriteButton } from "@/components/listings/FavoriteButton";
 import {
   Dialog,
@@ -21,7 +22,32 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/listings/$id")({
-  head: () => ({ meta: [{ title: "상품 상세 — SUGO" }] }),
+  // 서버에서 먼저 제목·설명·사진을 읽어 검색엔진과 링크 미리보기에 보여줍니다.
+  loader: ({ params }) => fetchListingSeo(params.id),
+  head: ({ loaderData }) => {
+    if (!loaderData) return { meta: [{ title: "상품 상세 — SUGO" }] };
+    const title = `${loaderData.isWanted ? "[구해요] " : ""}${loaderData.title} — SUGO`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: loaderData.description },
+        { property: "og:type", content: "product" },
+        { property: "og:title", content: title },
+        { property: "og:description", content: loaderData.description },
+        ...(loaderData.image ? [{ property: "og:image", content: loaderData.image }] : []),
+        { name: "twitter:card", content: loaderData.image ? "summary_large_image" : "summary" },
+        ...(loaderData.isActive ? [] : [{ name: "robots", content: "noindex" }]),
+      ],
+      scripts: loaderData.isWanted
+        ? []
+        : [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify(listingJsonLd(loaderData)),
+            },
+          ],
+    };
+  },
   component: ListingDetail,
 });
 
